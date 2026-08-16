@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>Assrt (伪射手)</title>
+    <style>
+      input[type="text"],
+      input[type="number"] {
+        width: 100%;
+        margin-top: 4px;
+      }
+      label.row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pref-section">
+      <div>API Token</div>
+      <input type="text" data-pref-key="token" spellcheck="false" />
+      <p class="small secondary pref-help">
+        可选。能登录的话，在
+        <a href="https://assrt.net/user/register.xml">assrt.net 注册</a>
+        后到
+        <a href="https://secure.assrt.net/user/profile">个人设置页</a>
+        复制 API Token。找回密码暂时发不出邮件时可以留空，插件会使用 IINA 内置的共用 Token（和官方播放器未登录时一样），只是更容易碰到每分钟配额上限。
+      </p>
+    </div>
+
+    <div class="pref-section">
+      <label class="row">
+        <input type="checkbox" data-type="bool" data-pref-key="autoload" />
+        打开视频时自动搜索并加载中文字幕
+      </label>
+      <p class="small secondary pref-help">
+        仅当本地视频还没有中文字幕轨时触发。搜不到或遇到压缩包时保持安静。
+      </p>
+    </div>
+
+    <div class="pref-section">
+      <label class="row">
+        <input type="checkbox" data-type="bool" data-pref-key="save_beside_video" />
+        下载后保存到视频所在目录
+      </label>
+      <p class="small secondary pref-help">
+        写成「影片名.chs.srt」这类旁路字幕，下次打开同一部影片时 IINA 会直接读到。关闭后只放进临时目录，退出播放器就会清掉。
+      </p>
+    </div>
+
+    <div class="pref-section">
+      <label class="row">
+        <input type="checkbox" data-type="bool" data-pref-key="no_muxer" />
+        搜索时忽略压制组与分辨率（no_muxer）
+      </label>
+    </div>
+
+    <div class="pref-section">
+      <div>最多搜索页数</div>
+      <input type="number" data-type="int" data-pref-key="max_pages" min="1" max="5" />
+      <p class="small secondary pref-help">
+        每页最多 15 条。新注册账号大约每分钟只能请求 5 次，默认 1 页即可。IINA 里请关掉「自动搜索在线字幕」，只留插件这项自动加载，避免两次搜索把配额打满。
+      </p>
+    </div>
+
+    <div class="pref-section">
+      <label class="row">
+        <input type="checkbox" data-type="bool" data-pref-key="autosync" />
+        下载后用 alass 自动对轴（可选）
+      </label>
+      <p class="small secondary pref-help">
+        需要本机已安装
+        <a href="https://github.com/kaegi/alass">alass</a>
+        与 ffmpeg：<code>brew install alass ffmpeg</code>。未安装时自动跳过。
+      </p>
+      <div style="margin-top: 8px">alass 路径（可留空）</div>
+      <input type="text" data-pref-key="alass_path" spellcheck="false" placeholder="/opt/homebrew/bin/alass-cli" />
+    </div>
+
+    <div class="pref-section">
+      <div>API 基址（可留空）</div>
+      <input type="text" data-pref-key="api_base" spellcheck="false" placeholder="http://api.assrt.net" />
+      <p class="small secondary pref-help">
+        留空则依次尝试 <code>http://api.assrt.net</code> 与备用
+        <code>http://api.makedie.me</code>。默认走 HTTP，避免 assrt 的 HTTP/3 返回 500。
+      </p>
+    </div>
+
+    <p class="small secondary">字幕服务由 assrt.net 提供。</p>
+  </body>
+</html>

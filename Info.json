@@ -1,0 +1,37 @@
+{
+  "name": "Assrt (伪射手)",
+  "identifier": "io.github.vanabel.assrt",
+  "version": "1.0.0",
+  "description": "从 assrt.net 搜索并下载中文字幕。支持自动加载、海外下载、限流重试，以及压缩包内文件选择。",
+  "author": {
+    "name": "vanabel",
+    "url": "https://github.com/vanabel"
+  },
+  "ghRepo": "vanabel/iina-plugin-assrt",
+  "ghVersion": 1,
+  "entry": "dist/index.js",
+  "permissions": ["show-osd", "file-system", "network-request"],
+  "allowedDomains": [
+    "assrt.net",
+    "*.assrt.net",
+    "makedie.me",
+    "*.makedie.me"
+  ],
+  "subtitleProviders": [
+    {
+      "id": "assrt",
+      "name": "Assrt (伪射手)"
+    }
+  ],
+  "preferencesPage": "pref.html",
+  "preferenceDefaults": {
+    "token": "",
+    "api_base": "",
+    "autoload": true,
+    "save_beside_video": true,
+    "autosync": false,
+    "alass_path": "",
+    "no_muxer": true,
+    "max_pages": 1
+  }
+}

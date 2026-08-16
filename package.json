@@ -1,0 +1,21 @@
+{
+  "name": "iina-plugin-assrt",
+  "version": "1.0.0",
+  "description": "IINA subtitle plugin for assrt.net (伪射手)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --format=iife --target=es2018 --outfile=dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "pack": "npm run build && /Applications/IINA.app/Contents/MacOS/iina-plugin pack .",
+    "link": "npm run build && /Applications/IINA.app/Contents/MacOS/iina-plugin link .",
+    "unlink": "/Applications/IINA.app/Contents/MacOS/iina-plugin unlink ."
+  },
+  "devDependencies": {
+    "@types/node": "^24.2.1",
+    "esbuild": "^0.25.8",
+    "iina-plugin-definition": "^0.99.1",
+    "typescript": "^5.9.2"
+  }
+}
